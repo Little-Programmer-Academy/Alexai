@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة السيكشنات | Little Programmer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="components-page">
+
+    <header class="main-header">
+        <div class="logo-area">
+            <h1 class="logo-text">Little Programmer</h1>
+        </div>
+        <nav class="nav-links">
+            <a href="../index.html">المولد الذكي</a>
+            <a href="components.html" class="active">السيكشنات</a>
+            <a href="templates.html">القوالب</a>
+        </nav>
+    </header>
+
+    <!-- الحاوية الرئيسية بنظام التقسيم الجديد -->
+    <div class="main-layout">
+        
+        <!-- الجانب الأيمن: القائمة الجانبية (Sidebar) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-cubes"></i> المكونات</h3>
+                <!-- إضافة مربع البحث الجديد -->
+                <div class="search-box">
+                    <input type="text" id="sidebarSearch" placeholder="بحث عن مكون...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <div id="accordionMenu" class="accordion-container">
+                <!-- المكونات تظهر هنا -->
+            </div>
+        </aside>
+
+        <!-- الجانب الأيسر: عرض الكود والمعاينة -->
+        <main class="content-area">
+            <div class="welcome-msg" id="welcomeMsg">
+                <i class="fas fa-arrow-right"></i> اختر مكوناً من القائمة الجانبية لبدء البرمجة
+            </div>
+
+            <div class="code-panel" id="mainCodePanel" style="display: none;">
+                <div class="code-header">
+                    <div class="panel-title" id="selectedItemName">اسم السيكشن المختار</div>
+                    <div class="panel-actions">
+                        <button id="copyCodeBtn" title="نسخ"><i class="far fa-copy"></i></button>
+                        <button id="previewBtn" title="معاينة"><i class="fas fa-eye"></i></button>
+                        <button id="downloadHtmlBtn" class="lp-btn-gold">تحميل HTML</button>
+                    </div>
+                </div>
+                <div id="codeDisplay" class="code-display-area"></div>
+
+            </div>
+             <!-- منطقة المعاينة الحية المضافة -->
+            <div class="live-preview-section" id="livePreviewSection" style="display: none;">
+                <div class="preview-label"><i class="fas fa-desktop"></i> المعاينة الحية (Live Result)</div>
+                <div class="preview-window">
+                    <iframe id="liveFrame"></iframe>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- البيانات والمنطق -->
+    <script src="../data/sectionsData.js"></script>
+    <script src="../js/components-logic.js"></script>
+</body>
+</html>

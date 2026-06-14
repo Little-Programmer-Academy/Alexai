@@ -1,0 +1,196 @@
+
+<!-- ================= بداية واجهة الشاشة الكاملة (Fluid UI) ================= -->
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+    #lp-wide-ui {
+        font-family: 'Cairo', sans-serif;
+        direction: rtl;
+        --lp-red: #ad171a;
+        --lp-gold: #dbaf1c;
+        --lp-dark: #1a1a1a;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* نافبار ممتد يملأ العرض بالكامل مع هوامش بسيطة */
+    .lp-nav-wide {
+        background: #ffffff;
+        padding: 10px 4%; /* استخدام النسب المئوية لملء الشاشة */
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
+        z-index: 10000;
+    }
+
+    .lp-nav-brand { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+    .lp-nav-brand img { height: 55px; }
+    .lp-nav-brand b { color: var(--lp-red); font-size: 1.4rem; font-weight: 900; }
+
+    .lp-nav-links a {
+        text-decoration: none;
+        color: #444;
+        font-weight: 700;
+        margin: 0 15px;
+        font-size: 0.95rem;
+        transition: 0.3s;
+    }
+    .lp-nav-links a:hover, .lp-nav-links a.active { color: var(--lp-red); }
+
+    /* الهيرو الممتد: لا مساحات فارغة */
+    .lp-hero-fluid {
+        position: relative;
+        width: 100%;
+        height: 500px; /* ارتفاع مدمج ومثالي */
+        background-color: var(--lp-red);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    /* تقسيم الخلفية: نصف أحمر ونصف صورة متداخلة */
+    .lp-hero-fluid::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=90');
+        background-size: cover;
+        background-position: center;
+        z-index: 1;
+    }
+
+    /* التدرج اللوني الذي يدمج الصورة مع الأحمر الملكي ويقضي على الفراغات */
+    .lp-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to left, 
+            var(--lp-red) 0%, 
+            var(--lp-red) 35%, 
+            rgba(173, 23, 26, 0.8) 60%, 
+            rgba(173, 23, 26, 0) 100%);
+        z-index: 2;
+    }
+
+    .lp-hero-container-wide {
+        width: 100%;
+        padding: 0 6%; /* مسافة أمان صغيرة من الأطراف */
+        position: relative;
+        z-index: 10;
+        display: flex;
+        justify-content: flex-start; /* دفع المحتوى لليمين */
+    }
+
+    .lp-hero-text-box {
+        max-width: 700px;
+        color: white;
+    }
+
+    .lp-hero-badge {
+        background: var(--lp-gold);
+        color: #000;
+        padding: 5px 20px;
+        font-weight: 800;
+        font-size: 0.8rem;
+        border-radius: 4px;
+        display: inline-block;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .lp-hero-h1 {
+        font-size: 4rem;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 20px;
+        text-shadow: 3px 3px 20px rgba(0,0,0,0.2);
+    }
+
+    .lp-hero-h1 span { color: var(--lp-gold); }
+
+    .lp-hero-p {
+        font-size: 1.25rem;
+        line-height: 1.6;
+        opacity: 0.9;
+        margin-bottom: 35px;
+        max-width: 550px;
+    }
+
+    .lp-hero-btn-group { display: flex; gap: 20px; }
+
+    .lp-btn-white {
+        background: white;
+        color: var(--lp-red) !important;
+        padding: 15px 40px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .lp-btn-outline {
+        border: 2px solid rgba(255,255,255,0.4);
+        color: white !important;
+        padding: 15px 40px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 800;
+        transition: 0.3s;
+    }
+
+    .lp-btn-white:hover { background: var(--lp-gold); color: #000 !important; transform: translateY(-3px); }
+    .lp-btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    @media (max-width: 992px) {
+        .lp-hero-h1 { font-size: 2.8rem; }
+        .lp-hero-fluid { height: auto; padding: 80px 0; }
+        .lp-hero-overlay { background: rgba(173, 23, 26, 0.9); }
+        .lp-hero-container-wide { justify-content: center; text-align: center; }
+        .lp-hero-btn-group { justify-content: center; flex-direction: column; }
+    }
+</style>
+
+<div id="lp-wide-ui">
+    <!-- النافبار العريض -->
+    <header class="lp-nav-wide">
+        <a href="index.html" class="lp-nav-brand">
+            <img src="assets/logo.png" alt="Logo">
+            <b>المبرمج الصغير</b>
+        </a>
+        <nav class="lp-nav-links d-none d-lg-flex">
+            <a href="index.html" class="active">المولد الذكي</a>
+            <a href="pages/components.html">المكونات</a>
+            <a href="pages/templates.html">النماذج</a>
+        </nav>
+        <div class="lp-nav-side">
+            <a href="#" class="lp-nav-links" style="color:var(--lp-red); font-weight:800;">تسجيل الدخول</a>
+        </div>
+    </header>
+
+    <!-- الهيرو العريض الممتد -->
+    <section class="lp-hero-fluid">
+        <div class="lp-hero-overlay"></div>
+        <div class="lp-hero-container-wide">
+            <div class="lp-hero-text-box">
+                <div class="lp-hero-badge">AI WEAVER • PLATFORM</div>
+                <h1 class="lp-hero-h1">منصة بناء <br>المواقع <span>الذكية</span></h1>
+                <p class="lp-hero-p">
+                    الأداة الأكثر تطوراً في الوطن العربي لبناء المواقع الاحترافية سيكشن بسيكشن باستخدام قوى الذكاء الاصطناعي المنطقي.
+                </p>
+                <div class="lp-hero-btn-group">
+                    <a href="#build-area" class="lp-btn-white">ابدأ بناء موقعك <i class="fas fa-magic ms-2"></i></a>
+                    <a href="pages/components.html" class="lp-btn-outline">اكتشف المكونات</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- ================= نهاية واجهة الشاشة الكاملة ================= -->
